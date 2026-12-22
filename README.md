@@ -1,50 +1,29 @@
 # 墨言输入法 · Moyan IME
 
-日常用拼音，遇到不认识的字就写下来。墨言是一款基于 [Trime](https://github.com/osfans/trime) 的 Android 输入法，支持离线识别单个汉字，并在第一候选旁标注带声调的拼音。
+墨言是一款支持拼音和手写的 Android 输入法。遇到会写却不知道怎么读的字，可以直接在键盘上写出来，看拼音、选字，接着打字。手写识别和拼音查询都能离线使用。
 
-[下载安装包](https://github.com/mengdie98/trime-moyan/releases/latest/download/Moyan-IME.apk) · [浅墨听音主题](https://github.com/mengdie98/trime-moyan/releases/latest/download/Qianmo.zip) · [构建说明](BUILD.md) · [版本记录](https://github.com/mengdie98/trime-moyan/releases)
+[下载 Android 安装包（ARM64）](https://github.com/mengdie98/trime-moyan/releases/latest/download/Moyan-IME.apk) · [查看所有版本](https://github.com/mengdie98/trime-moyan/releases)
 
-<p align="center"><img src="doc/dong.png" width="480" alt="手机实测：手写懂，第一候选旁显示 dǒng"></p>
+<p align="center"><img src="doc/dong.png" width="480" alt="手写「懂」后，候选栏在「懂」字旁标出读音 dǒng"></p>
 
-<p align="center">手写「懂」，看见 dǒng。点选后只输入汉字。</p>
+## 第一次使用
 
-## 为查一个字而设计
+1. 安装并打开墨言，按向导选择存储位置。初次使用推荐「使用应用专属存储空间」。
+2. 按提示进入系统设置，启用「墨言输入法」，再将它选为当前输入法。
+3. 打开任意输入框，就可以用拼音打字了。
 
-- **复杂字整字识别**　从落笔到选字，整块画布按一个汉字处理。超过 12 笔也不会自动拆成两个字。书写下一个字前，请先点选候选或清空画布。
-- **笔顺记不清也能写**　同时看书写轨迹和最后的字形。左右部件先写哪边，都能用完整字形参与判断。
-- **只显示汉字候选**　手写识别结果过滤拉丁字母、数字和特殊符号。键盘仍保留独立的数字和符号入口。
-- **首选字注音**　离线查表，最多显示两种读音。单字缺少词语上下文，多音字读音仅供参考。
-- **主题透底**　手写面板沿用键盘背景，保留辅助线、撤销和清空键。
+## 手写查音
 
-## 在手机上使用
+点键盘工具栏的 **「更多」→「手写输入」**，在手写框里写一个字。记不清笔顺也可以照着字形写。停笔后，候选栏会列出汉字，并在第一个字旁标出读音。
 
-1. 从 [Releases](https://github.com/mengdie98/trime-moyan/releases) 下载 ARM64 安装包，安装后在系统输入法设置里启用「墨言输入法」。
-2. 完成存储向导。首次使用可选择应用专属存储。已有同文用户请先备份自己的 Rime 数据，再迁移所需方案。
-3. 在键盘工具栏点「更多」→「手写输入」。一次写一个字，停笔后查看候选。如果写得慢，可以在「手写输入」设置里调长停顿时长。
-4. 要用日语等其他方案，请自行导入相应的 Rime 方案和词库。安装包不含个人配置或学习记录。
+比如上图中的「懂」，旁边的 **dǒng** 是读音提示。点一下「懂」，输入框里就只会出现这个字。遇到多音字，墨言最多列出两种读音，具体读法要结合词语判断。
 
-包名保留为 `com.osfans.trime.singlehan1`，可以与原版 Trime、Trime-LocalVoice 共存。安装同签名的墨言更新时无需卸载。卸载前请备份应用专属目录。
+写错一笔可以点「撤销」，想重写就点「清空」。如果还没写完就出现了候选字，可以在墨言的「手写输入」设置里调长「停顿时长」。
 
-## 两个模型怎样配合
+## 项目与致谢
 
-| 分支 | 来源 | 用途 |
-| --- | --- | --- |
-| 笔迹 | [ochwpro](https://github.com/ximeiorg/ochwpro) · [权重](https://modelscope.cn/models/bikeand/ochwpro) | StrokeTransformer 同时处理完整采样和保留笔画端点的稀疏采样。输入为 200 × 5 的轨迹序列。 |
-| 字形 | [DeepHCCR](https://github.com/chongyangtao/DeepHCCR) · [Oime 的 ONNX 转换版及字表](https://github.com/AZNixl/Oime/releases/tag/models-hw) | 将整字绘制到 120 × 120 的黑白画布，按字形识别，降低笔顺变化的影响。 |
-| 读音 | [pypinyin](https://github.com/mozillazg/python-pinyin) | 构建时生成本地拼音表，识别时查表。 |
+墨言基于 [Trime-LocalVoice](https://github.com/mrjay4377/Trime-LocalVoice)、[同文输入法](https://github.com/osfans/trime) 和 [Rime](https://github.com/rime) 开发，支持自定义 Rime 输入方案和词库。
 
-两路按相同汉字合并得分。仅一两笔时降低字形分支权重。手写推理在本机运行，无需上传笔迹。模型沿用公开权重，没有重新训练。连笔、缺笔或字表以外的生僻字仍可能认错。单字模式不支持把多字叠写自动拆成一句话。
+手写识别结合 [ochwpro](https://github.com/ximeiorg/ochwpro) 对笔画轨迹的判断和 [DeepHCCR](https://github.com/chongyangtao/DeepHCCR) 对完整字形的判断。字形模型和字表采用 [Oime 的 ONNX 版本](https://github.com/AZNixl/Oime/releases/tag/models-hw)，拼音数据来自 [pypinyin](https://github.com/mozillazg/python-pinyin)。
 
-## 随附主题 · 浅墨听音
-
-<p align="center"><img src="doc/qianmo.png" width="480" alt="浅墨听音背景图，浅色山峦与暖色落日"></p>
-
-[下载主题压缩包](https://github.com/mengdie98/trime-moyan/releases/latest/download/Qianmo.zip) 或查看 [主题源文件](themes/qianmo)。将压缩包内的 `qianmo.trime.yaml` 和 `backgrounds` 文件夹合并到 Rime 用户目录，重新部署，在「键盘样式」中选择「浅墨听音」。配图为背景原图。主题基于风花絮的布局调整，保留原配色署名，附带独立绘制的浅色山景。
-
-## 源码与致谢
-
-本项目是 [Trime-LocalVoice v136](https://github.com/mrjay4377/Trime-LocalVoice/releases/tag/v136) 的社区衍生版本，继承 [Trime](https://github.com/osfans/trime) 和 [Rime](https://github.com/rime) 的工作。感谢上游作者、模型和词典维护者。
-
-[单字识别源码](handwriting/src/main/java/com/osfans/trime/handwriting/StrokeSegmenter.java) · [手写界面](app/src/main/java/com/osfans/trime/ime/handwriting/HandwritingWindow.kt) · [上游说明](README-LocalVoice.md)
-
-发布包通过编译手写模块、复用上游 v136 已编译组件构建，详细过程见 [BUILD.md](BUILD.md)。仓库同步提供 Gradle 工程，尚未验证完整的 Gradle 构建。代码遵循 [GPL-3.0-or-later](LICENSE)，第三方模型、词表和资源沿用各自许可。
+[构建说明](BUILD.md) · [上游项目说明](README-LocalVoice.md) · [GPL-3.0-or-later](LICENSE)
