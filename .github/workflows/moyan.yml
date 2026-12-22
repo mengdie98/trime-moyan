@@ -1,0 +1,19 @@
+name: Publish verified Moyan APK
+on:
+  push:
+    branches: [release/moyan-1.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify APK and attach to existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo '78bc3bc2e354ea05bc9d26b9855c1ca8b63bfe9d2e16631c9fcaaacf674c7e9f  Moyan-IME.apk' | sha256sum -c -
+          gh release upload v1.0.0 Moyan-IME.apk
